@@ -1,7 +1,7 @@
 {
   "vertexCount": 6,
   "edgeCount": 6,
-  "isDirect": false,
+  "direct": true,
   "vertexList": [
     { "id": 1, "color": "GRAY", "weight": 0, "label": "1", "xCoordinate": 100, "yCoordinate": 100 },
     { "id": 2, "color": "GRAY", "weight": 0, "label": "2", "xCoordinate": 200, "yCoordinate": 100 },

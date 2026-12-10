@@ -82,11 +82,12 @@ class EdgeCoveringNumberTest {
     }
 
     @Test
-    void blossomGraphFromJsonResource() throws IOException {
+    void directedBlossomGraphFromJsonResource() throws IOException {
         try (InputStream is = getClass().getClassLoader().getResourceAsStream("blossom_graph.json")) {
             assertThat(is).isNotNull();
             String json = new String(is.readAllBytes(), StandardCharsets.UTF_8);
             Graph graph = JsonUtils.deserializeGraph(json);
+            assertThat(graph.isDirect()).isTrue();
             // Совершенное паросочетание: (1,2), (3,5), (4,6) -> nu(G) = 3, rho(G) = 6 - 3 = 3
             assertThat(plugin.run(graph)).isEqualTo(3);
         }
